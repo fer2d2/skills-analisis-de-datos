@@ -3,8 +3,9 @@
   "description": "11 skills de analítica de negocio para consultores no técnicos sobre Metabase: método socrático, comprensión del negocio, objetivos y KPIs (SMART/GQM), análisis guiado, cuadros de mando y storytelling. Implementa el curso 'Gestión desde el dato' de Radmas.",
   "version": "1.0.0",
   "author": {
-    "name": "Radmas"
+    "name": "Fernando Moro (Radmas)"
   },
-  "homepage": "https://github.com/radmas/gestion-desde-el-dato",
+  "homepage": "https://github.com/fer2d2/skills-analisis-de-datos",
+  "repository": "https://github.com/fer2d2/skills-analisis-de-datos",
   "license": "MIT"
 }
