@@ -1,61 +1,55 @@
-# Instalación en Claude Desktop
+# Instalación en Claude (subida por ZIP)
 
-Estas 11 skills van empaquetadas como **un único plugin** (`gestion-desde-el-dato`) que se distribuye a través de un **marketplace**. Tu equipo añade el marketplace una vez e instala el plugin: con eso obtienen las 11 skills, que se activan automáticamente según lo que pidan.
+Estas 11 skills van empaquetadas como **un único plugin** (`gestion-desde-el-dato`). En **Claude Enterprise** la integración con *marketplaces* de GitHub no está disponible, así que el plugin se distribuye **subiéndolo como archivo ZIP**.
 
-> **Requisitos:** plan **Pro, Max, Team o Enterprise**. La conexión a Metabase se hace aparte, por MCP (ver el último apartado).
+Para que Claude lo acepte, el `plugin.json` tiene que estar en la **raíz del ZIP**. Este repositorio ya está montado así: **el repo _es_ el plugin** (`.claude-plugin/plugin.json` en la raíz), de modo que basta comprimir el contenido del repo.
+
+> **Requisitos:** plan que permita subir plugins/skills (Enterprise, Team, Max o Pro según tu organización). La conexión a Metabase se hace aparte, por MCP (ver el último apartado).
 
 ---
 
-## Paso 1 · Publicar el repositorio en GitHub (una sola vez, lo hace el administrador)
+## Paso 1 · Generar el ZIP (lo hace el administrador, una vez por versión)
 
-El marketplace tiene que vivir en un repositorio git accesible para el equipo (GitHub, GitLab, etc.).
+Desde la raíz del repositorio:
 
 ```bash
-cd data-analytics-skills
-git init
-git add .
-git commit -m "Plugin gestion-desde-el-dato v1.0.0"
-git branch -M main
-git remote add origin https://github.com/<tu-org>/gestion-desde-el-dato.git
-git push -u origin main
+python empaquetar.py
 ```
 
-> Si el repo es **privado**, el equipo necesita acceso de lectura. Para un marketplace interno, un repo privado de la organización es lo habitual.
+Esto crea `gestion-desde-el-dato.zip` con la estructura correcta (`plugin.json` en la raíz del archivo).
 
-La estructura que GitHub debe contener (ya está montada en este repo):
+> Si prefieres hacerlo a mano, comprime **el contenido** de la carpeta del repo (no la carpeta que lo contiene), asegurándote de que en la raíz del ZIP quedan `/.claude-plugin/plugin.json` y `/skills/…`. **No** metas dentro `.git/` ni el propio `.zip`.
+
+Estructura esperada dentro del ZIP:
 
 ```
 .claude-plugin/
-  marketplace.json                      ← define el marketplace "radmas"
-plugins/
-  gestion-desde-el-dato/
-    .claude-plugin/plugin.json          ← define el plugin
-    skills/                             ← las 11 skills
-      metodo-socratico/SKILL.md
-      ...
-    FUNDAMENTOS-CURSO.md
+  plugin.json            ← manifiesto del plugin (DEBE estar en la raíz del ZIP)
+skills/                  ← las 11 skills
+  metodo-socratico/SKILL.md
+  ...
+FUNDAMENTOS-CURSO.md
+README.md
 ```
 
 ---
 
-## Paso 2 · Añadir el marketplace en Claude Desktop (cada consultor, una vez)
+## Paso 2 · Subir el plugin en Claude
 
-1. Abre **Claude Desktop**.
-2. En la barra lateral, abre el menú **Customize** (Personalizar).
-3. Ve a la pestaña **Plugins**.
-4. En **Personal plugins**, pulsa el botón **“+”** y elige **Add marketplace**.
-5. Selecciona **Add from a repository** e introduce la URL del repo de GitHub del Paso 1.
+1. Abre **Claude** (Desktop o web) con tu cuenta de la organización.
+2. Ve a **Customize / Personalizar → Plugins** (o **Capabilities**, según la versión).
+3. En **Personal plugins**, pulsa **“+”** y elige la opción de **subir / instalar desde archivo** (upload).
+4. Selecciona el `gestion-desde-el-dato.zip` del Paso 1.
 
-Claude sincronizará el marketplace `radmas` y verá el plugin disponible.
+Claude leerá el `plugin.json` de la raíz del ZIP e instalará el plugin con sus 11 skills.
+
+> Si sale el error **“falta el fichero plugin.json”**, casi siempre es porque el ZIP se generó comprimiendo la *carpeta contenedora* en lugar de su contenido, y `plugin.json` quedó en un subnivel. Vuelve al Paso 1 y usa `python empaquetar.py`.
 
 ---
 
-## Paso 3 · Instalar el plugin
+## Paso 3 · Usarlo
 
-1. En la misma pestaña **Plugins**, busca **gestion-desde-el-dato** dentro del marketplace `radmas`.
-2. Pulsa **Install**.
-
-Listo. Las 11 skills quedan disponibles. Aparecen al escribir **“/”** o en el menú **“+”**, y —lo más importante— **Claude las activa solo** cuando la conversación lo pide. Por ejemplo:
+Las 11 skills quedan disponibles. Aparecen al escribir **“/”** o en el menú **“+”**, y —lo más importante— **Claude las activa solo** cuando la conversación lo pide. Por ejemplo:
 
 ```
 "Tengo una reunión con un cliente que quiere mejorar la retención
@@ -66,13 +60,18 @@ Listo. Las 11 skills quedan disponibles. Aparecen al escribir **“/”** o en e
    → Claude activa cuadro-de-mando-metabase
 ```
 
-> Las skills de un plugin van con su prefijo: para invocarlas a mano se escriben como `/gestion-desde-el-dato:metodo-socratico`. Para el uso normal no hace falta: basta describir la tarea.
+> Para invocarlas a mano se usan con el prefijo del plugin: `/gestion-desde-el-dato:metodo-socratico`. Para el uso normal no hace falta: basta describir la tarea.
 
 ---
 
 ## Paso 4 · Actualizaciones
 
-Cuando publiques una versión nueva (subes el `version` en `plugin.json` y `marketplace.json` y haces `git push`), cada consultor la recibe actualizando el marketplace desde la misma pestaña **Plugins** (o con `/plugin marketplace update` en Claude Code).
+No hay sincronización automática (no es un marketplace). Para publicar una versión nueva:
+
+1. Sube el número de `version` en `.claude-plugin/plugin.json`.
+2. Ejecuta `python validar_skills.py` para comprobar que todo sigue correcto.
+3. Genera el ZIP con `python empaquetar.py`.
+4. Distribuye el nuevo `gestion-desde-el-dato.zip` al equipo, que lo vuelve a subir (Paso 2), reemplazando la versión anterior.
 
 ---
 
@@ -82,20 +81,19 @@ El plugin aporta el **conocimiento** (cómo pensar, qué preguntar, cómo diseñ
 
 ---
 
-## Alternativa rápida: probar sin marketplace (Claude Code)
+## Alternativa rápida: probar en local (Claude Code)
 
-Para validar el plugin antes de publicarlo, desde Claude Code:
+Para validar el plugin antes de distribuirlo, desde Claude Code en la raíz del repo:
 
 ```bash
-claude --plugin-dir ./plugins/gestion-desde-el-dato
+claude --plugin-dir .
 ```
 
-Y dentro, `/reload-plugins` para recargar cambios. Útil para iterar antes de hacer el `git push`.
+Y dentro, `/reload-plugins` para recargar cambios. Útil para iterar antes de empaquetar.
 
 ---
 
-## Cambiar los nombres (opcional)
+## Cambiar el nombre (opcional)
 
-- **Plugin:** edita `name` en `plugins/gestion-desde-el-dato/.claude-plugin/plugin.json` (cambia también el prefijo de invocación) y renombra la carpeta para que coincidan.
-- **Marketplace:** edita `name` en `.claude-plugin/marketplace.json`.
-- Tras cualquier cambio, ejecuta `python validar_skills.py` para comprobar que sigue todo correcto.
+- Edita `name` en `.claude-plugin/plugin.json` (cambia también el prefijo de invocación).
+- Tras cualquier cambio, ejecuta `python validar_skills.py` y vuelve a generar el ZIP con `python empaquetar.py`.

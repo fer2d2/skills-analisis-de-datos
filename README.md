@@ -2,11 +2,11 @@
 
 **11 skills que convierten a Claude en un compañero de análisis para consultores de negocio — sin necesidad de saber SQL ni programar.**
 
-Diseñadas para equipos **no técnicos** que trabajan con **Metabase conectado por MCP**. Implementan el marco del curso **"Gestión desde el dato"** de Radmas — ver [`FUNDAMENTOS-CURSO.md`](plugins/gestion-desde-el-dato/FUNDAMENTOS-CURSO.md) para la trazabilidad entre formación y herramienta.
+Diseñadas para equipos **no técnicos** que trabajan con **Metabase conectado por MCP**. Implementan el marco del curso **"Gestión desde el dato"** de Radmas — ver [`FUNDAMENTOS-CURSO.md`](FUNDAMENTOS-CURSO.md) para la trazabilidad entre formación y herramienta.
 
 > **Hilo conductor:** *un indicador que no provoca una acción es ruido.* Todo el conjunto gira alrededor del ciclo **Pregunta → Indicador → Acción → Resultado**.
 
-> 📦 **Empaquetado como un único plugin para Claude Desktop.** Se distribuye con un *marketplace*: el equipo lo añade una vez e instala el plugin `gestion-desde-el-dato` → obtiene las 11 skills con activación automática. Ver **[INSTALACION-CLAUDE-DESKTOP.md](INSTALACION-CLAUDE-DESKTOP.md)**.
+> 📦 **Es un único plugin para Claude (`gestion-desde-el-dato`).** El repositorio *es* el plugin: el manifiesto (`.claude-plugin/plugin.json`) está en la raíz, listo para **empaquetar en ZIP y subirlo** a Claude. Al instalarlo se obtienen las 11 skills con activación automática. Ver **[INSTALACION-CLAUDE-DESKTOP.md](INSTALACION-CLAUDE-DESKTOP.md)**.
 
 Cada skill combina dos cosas:
 
@@ -35,37 +35,37 @@ Las skills están organizadas según las cuatro fases por las que pasa cualquier
 
 | Skill | Para qué sirve |
 |-------|----------------|
-| **[metodo-socratico](plugins/gestion-desde-el-dato/skills/metodo-socratico/)** | El motor de preguntas. Antes de producir nada, ayuda a aclarar el problema real con preguntas guiadas. Las demás skills se apoyan en ella. |
-| **[comprension-del-negocio](plugins/gestion-desde-el-dato/skills/comprension-del-negocio/)** | Construye un mapa del negocio del cliente: cómo gana dinero, quién decide, qué datos existen en Metabase. |
-| **[objetivos-y-preguntas-clave](plugins/gestion-desde-el-dato/skills/objetivos-y-preguntas-clave/)** | Traduce objetivos estratégicos en preguntas de negocio que se pueden responder con datos. |
+| **[metodo-socratico](skills/metodo-socratico/)** | El motor de preguntas. Antes de producir nada, ayuda a aclarar el problema real con preguntas guiadas. Las demás skills se apoyan en ella. |
+| **[comprension-del-negocio](skills/comprension-del-negocio/)** | Construye un mapa del negocio del cliente: cómo gana dinero, quién decide, qué datos existen en Metabase. |
+| **[objetivos-y-preguntas-clave](skills/objetivos-y-preguntas-clave/)** | Traduce objetivos estratégicos en preguntas de negocio que se pueden responder con datos. |
 
 ### 02 · Diseñar indicadores
 
 | Skill | Para qué sirve |
 |-------|----------------|
-| **[diseno-de-indicadores](plugins/gestion-desde-el-dato/skills/diseno-de-indicadores/)** | Elige y define los KPIs correctos: definición, fórmula en lenguaje de negocio, meta, umbral y responsable. Evita métricas de vanidad. |
-| **[arbol-de-metricas](plugins/gestion-desde-el-dato/skills/arbol-de-metricas/)** | Conecta el indicador principal con las palancas operativas que sí se pueden mover. |
+| **[diseno-de-indicadores](skills/diseno-de-indicadores/)** | Elige y define los KPIs correctos: definición, fórmula en lenguaje de negocio, meta, umbral y responsable. Evita métricas de vanidad. |
+| **[arbol-de-metricas](skills/arbol-de-metricas/)** | Conecta el indicador principal con las palancas operativas que sí se pueden mover. |
 
 ### 03 · Analizar datos
 
 | Skill | Para qué sirve |
 |-------|----------------|
-| **[analisis-guiado-metabase](plugins/gestion-desde-el-dato/skills/analisis-guiado-metabase/)** | De la pregunta de negocio al dato. Busca tablas, construye y ejecuta consultas en Metabase, e interpreta el resultado — todo sin que escribas SQL. |
-| **[investigacion-de-causas](plugins/gestion-desde-el-dato/skills/investigacion-de-causas/)** | Cuando un indicador sube o baja de forma inesperada, diagnostica el porqué de forma estructurada. |
+| **[analisis-guiado-metabase](skills/analisis-guiado-metabase/)** | De la pregunta de negocio al dato. Busca tablas, construye y ejecuta consultas en Metabase, e interpreta el resultado — todo sin que escribas SQL. |
+| **[investigacion-de-causas](skills/investigacion-de-causas/)** | Cuando un indicador sube o baja de forma inesperada, diagnostica el porqué de forma estructurada. |
 
 ### 04 · Comunicar y decidir
 
 | Skill | Para qué sirve |
 |-------|----------------|
-| **[cuadro-de-mando-metabase](plugins/gestion-desde-el-dato/skills/cuadro-de-mando-metabase/)** | Diseña y **construye** el dashboard en Metabase: jerarquía de métricas, layout y creación real de preguntas y panel. |
-| **[storytelling-de-datos](plugins/gestion-desde-el-dato/skills/storytelling-de-datos/)** | Convierte los hallazgos en una narrativa que mueve a la acción. |
-| **[informe-ejecutivo](plugins/gestion-desde-el-dato/skills/informe-ejecutivo/)** | Genera un resumen ejecutivo claro y accionable para dirección. |
+| **[cuadro-de-mando-metabase](skills/cuadro-de-mando-metabase/)** | Diseña y **construye** el dashboard en Metabase: jerarquía de métricas, layout y creación real de preguntas y panel. |
+| **[storytelling-de-datos](skills/storytelling-de-datos/)** | Convierte los hallazgos en una narrativa que mueve a la acción. |
+| **[informe-ejecutivo](skills/informe-ejecutivo/)** | Genera un resumen ejecutivo claro y accionable para dirección. |
 
 ### 05 · Sostener la cultura del dato
 
 | Skill | Para qué sirve |
 |-------|----------------|
-| **[rutina-de-gestion](plugins/gestion-desde-el-dato/skills/rutina-de-gestion/)** | Convierte los indicadores y dashboards en una rutina viva: la reunión semanal, los roles (quién define / mide / actúa) y la gobernanza ligera. Evita el "dashboard cementerio". |
+| **[rutina-de-gestion](skills/rutina-de-gestion/)** | Convierte los indicadores y dashboards en una rutina viva: la reunión semanal, los roles (quién define / mide / actúa) y la gobernanza ligera. Evita el "dashboard cementerio". |
 
 ---
 
@@ -121,18 +121,16 @@ Claude las usará automáticamente cuando ejecute la skill.
 python validar_skills.py
 ```
 
-Comprueba el `marketplace.json`, el `plugin.json` y que cada skill tiene `SKILL.md`, frontmatter válido (`name` apto para empaquetar y coincidente con la carpeta, `description`) y las cuatro secciones obligatorias.
+Comprueba el `.claude-plugin/plugin.json` y que cada skill tiene `SKILL.md`, frontmatter válido (`name` apto para empaquetar y coincidente con la carpeta, `description`) y las cuatro secciones obligatorias.
 
 ---
 
 ## Estructura del repositorio
 
 ```
-.claude-plugin/marketplace.json        ← marketplace "radmas" (se añade en Claude Desktop)
-plugins/gestion-desde-el-dato/
-├── .claude-plugin/plugin.json         ← manifiesto del plugin
-├── skills/                            ← las 11 skills (SKILL.md + references/ + assets/)
-└── FUNDAMENTOS-CURSO.md               ← trazabilidad con el curso
+.claude-plugin/plugin.json             ← manifiesto del plugin (en la RAÍZ → subible como ZIP)
+skills/                                ← las 11 skills (SKILL.md + references/ + assets/)
+FUNDAMENTOS-CURSO.md                   ← trazabilidad con el curso
 README.md · INSTALACION-CLAUDE-DESKTOP.md · validar_skills.py
 ```
 

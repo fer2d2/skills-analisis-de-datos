@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """
 Valida el plugin y todas las skills del repositorio.
+
+El repo ES el plugin: el manifiesto vive en la raíz (.claude-plugin/plugin.json)
+y las skills en skills/. Así se puede empaquetar como ZIP y subir directamente
+a Claude (Enterprise), que espera plugin.json en la raíz del archivo.
+
 Comprueba:
-- El marketplace (.claude-plugin/marketplace.json) y el manifiesto del plugin
-  (.claude-plugin/plugin.json) existen y tienen los campos obligatorios.
-- Cada skill bajo plugins/*/skills/* tiene SKILL.md con frontmatter (name, description)
+- El manifiesto del plugin (.claude-plugin/plugin.json) existe y tiene los campos
+  obligatorios.
+- Cada skill bajo skills/* tiene SKILL.md con frontmatter (name, description)
   y las cuatro secciones obligatorias (en español).
 - El campo 'name' es válido para empaquetar como Agent Skill (minúsculas, números y
   guiones; <= 64 caracteres) y coincide con el nombre de la carpeta.
@@ -67,34 +72,27 @@ def main():
     print("🔍 Validando el plugin 'gestión desde el dato'\n")
     errores = []
 
-    # 1) Marketplace y manifiesto del plugin
-    ok, msg = validar_json(BASE_PATH / ".claude-plugin" / "marketplace.json",
-                           ["name", "owner", "plugins"])
-    print(f"  {'✓' if ok else '✗'} marketplace.json: {msg}")
+    # 1) Manifiesto del plugin (en la raíz: el repo ES el plugin)
+    ok, msg = validar_json(BASE_PATH / ".claude-plugin" / "plugin.json",
+                           ["name", "description"])
+    print(f"  {'✓' if ok else '✗'} .claude-plugin/plugin.json: {msg}")
     if not ok:
-        errores.append(("marketplace.json", msg))
+        errores.append((".claude-plugin/plugin.json", msg))
 
-    plugin_dirs = sorted((BASE_PATH / "plugins").glob("*"))
+    # 2) Skills bajo skills/
     total = validas = 0
-    for plugin in plugin_dirs:
-        ok, msg = validar_json(plugin / ".claude-plugin" / "plugin.json",
-                               ["name", "description"])
-        print(f"  {'✓' if ok else '✗'} {plugin.name}/plugin.json: {msg}")
-        if not ok:
-            errores.append((f"{plugin.name}/plugin.json", msg))
-
-        print(f"\n📁 {plugin.name}/skills")
-        print("-" * 60)
-        for skill in sorted((plugin / "skills").glob("*")):
-            if not skill.is_dir():
-                continue
-            total += 1
-            ok, msg = validar_skill(skill)
-            if ok:
-                validas += 1
-            else:
-                errores.append((skill.name, msg))
-            print(f"  {'✓' if ok else '✗'} {skill.name}: {msg}")
+    print("\n📁 skills")
+    print("-" * 60)
+    for skill in sorted((BASE_PATH / "skills").glob("*")):
+        if not skill.is_dir():
+            continue
+        total += 1
+        ok, msg = validar_skill(skill)
+        if ok:
+            validas += 1
+        else:
+            errores.append((skill.name, msg))
+        print(f"  {'✓' if ok else '✗'} {skill.name}: {msg}")
 
     print("\n" + "=" * 60)
     print("\n📊 Resumen:")

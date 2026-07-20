@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Artefacto generado por empaquetar.py
+gestion-desde-el-dato.zip
